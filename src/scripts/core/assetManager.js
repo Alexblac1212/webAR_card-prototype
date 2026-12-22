@@ -14,7 +14,14 @@ export function wczytajGlb(url, {scale = 0.3, rotationX = Math.PI / 2} = {}) {
 
                 model.updateMatrixWorld(true);
                 const box = new THREE.Box3().setFromObject(model);
-                model.position.y -= box.min.y;
+                const size = new THREE.Vector3();
+                box.getSize(size);
+                const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                model.scale.multiplyScalar(scale / maxDim);
+
+                model.updateMatrixWorld(true);
+                const scaledBox = new THREE.Box3().setFromObject(model);
+                model.position.y -= scaledBox.min.y;
 
                 resolve(model);
             },

@@ -8,8 +8,17 @@ html, body {
     touch-action: none;
 }
 
-canvas, video {
-    display: block;
+#ar-container video,
+#ar-container canvas {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: cover !important;
 }
 
 #ar-container {
