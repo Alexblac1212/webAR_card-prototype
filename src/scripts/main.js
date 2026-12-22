@@ -11,7 +11,7 @@ const ar = coreAR({
 await ar.start();
 
 try {
-    const model = await wczytajGlb('./assets/kubek_blender.glb', {scale: 0.3});
+    const model = await wczytajGlb('./assets/kubek_blender.glb', {scale: 1.0});
     ar.anchor.group.add(model);
     console.log("Model dodany do sceny");
 } catch (err) {
