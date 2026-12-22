@@ -1,9 +1,9 @@
-import { coreAR } from "./core/arCore";
-import { wczytajGlb } from "./core/assetManager";
+import { coreAR } from "./core/arCore.js";
+import { wczytajGlb } from "./core/assetManager.js";
 
 const ar = coreAR({
     container: document.body,
-    imageTargetSrc: '../assets/targets.mind',
+    imageTargetSrc: './assets/targets.mind',
     onTargetFound: () => console.log('Logo wykryte'),
     onTargetLost: () => console.log('Logo utracone'),
 });
@@ -11,7 +11,7 @@ const ar = coreAR({
 await ar.start();
 
 try {
-    const model = await wczytajGlb('../assets/kubek_blender.glb', {scale: 0.3});
+    const model = await wczytajGlb('./assets/kubek_blender.glb', {scale: 0.3});
     ar.anchor.group.add(model);
     console.log("Model dodany do sceny");
 } catch (err) {
